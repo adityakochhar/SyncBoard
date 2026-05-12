@@ -1,0 +1,208 @@
+/* App.css */
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: #1e1e2e;
+  color: #cdd6f4;
+}
+
+.app-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.header {
+  padding: 1rem 2rem;
+  background-color: #181825;
+  border-bottom: 1px solid #313244;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 1.5rem;
+  color: #89b4fa;
+}
+
+.users-list {
+  display: flex;
+  gap: 1rem;
+}
+
+.user-badge {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: #313244;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  font-size: 0.875rem;
+}
+
+.user-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #a6e3a1;
+}
+
+.kanban-board {
+  display: flex;
+  flex: 1;
+  padding: 2rem;
+  gap: 2rem;
+  overflow-x: auto;
+}
+
+.column {
+  flex: 1;
+  min-width: 300px;
+  background-color: #181825;
+  border-radius: 8px;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.column-header {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  color: #f5e0dc;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.card-list {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  overflow-y: auto;
+  min-height: 100px; /* To allow dropping when empty */
+}
+
+.card {
+  background-color: #313244;
+  padding: 1rem;
+  border-radius: 6px;
+  cursor: grab;
+  position: relative;
+  transition: transform 0.2s;
+}
+
+.card:active {
+  cursor: grabbing;
+}
+
+.card.dragging {
+  opacity: 0.5;
+}
+
+.card.highlighted {
+  box-shadow: 0 0 0 2px #f9e2af;
+  border-color: #f9e2af;
+}
+
+.drag-indicator {
+  font-size: 0.75rem;
+  color: #f9e2af;
+  margin-bottom: 0.5rem;
+}
+
+.card-title {
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: #cdd6f4;
+  padding-right: 1.5rem; /* space for delete btn */
+}
+
+.card-description {
+  font-size: 0.875rem;
+  color: #a6adc8;
+}
+
+.delete-btn {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  background: none;
+  border: none;
+  color: #f38ba8;
+  cursor: pointer;
+  padding: 0.25rem;
+}
+
+.delete-btn:hover {
+  color: #eba0ac;
+}
+
+.add-card-btn {
+  margin-top: 1rem;
+  padding: 0.75rem;
+  background-color: #89b4fa;
+  color: #11111b;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background-color 0.2s;
+}
+
+.add-card-btn:hover {
+  background-color: #74c7ec;
+}
+
+/* Name prompt overlay */
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(17, 17, 27, 0.8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.prompt-box {
+  background-color: #1e1e2e;
+  padding: 2rem;
+  border-radius: 8px;
+  width: 100%;
+  max-width: 400px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.prompt-box h2 {
+  margin-top: 0;
+  color: #89b4fa;
+}
+
+.prompt-box input {
+  width: 100%;
+  padding: 0.75rem;
+  margin: 1rem 0;
+  background-color: #181825;
+  border: 1px solid #313244;
+  border-radius: 4px;
+  color: #cdd6f4;
+  box-sizing: border-box;
+}
+
+.prompt-box button {
+  width: 100%;
+  padding: 0.75rem;
+  background-color: #89b4fa;
+  color: #11111b;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 600;
+}
